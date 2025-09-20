@@ -1,0 +1,207 @@
+{
+	"info": {
+		"_postman_id": "31a42283-495d-4c47-b764-dcb25ab399a1",
+		"name": "opencart",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "27442981"
+	},
+	"item": [
+		{
+			"name": "search mobile",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "User-Agent",
+						"value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:143.0) Gecko/20100101 Firefox/143.0"
+					},
+					{
+						"key": "Accept",
+						"value": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
+					},
+					{
+						"key": "Accept-Language",
+						"value": "en-US,en;q=0.5"
+					},
+					{
+						"key": "Accept-Encoding",
+						"value": "gzip, deflate, br, zstd"
+					},
+					{
+						"key": "Sec-GPC",
+						"value": "1"
+					},
+					{
+						"key": "Connection",
+						"value": "keep-alive"
+					},
+					{
+						"key": "Cookie",
+						"value": "cf_clearance=QxLX9kvcApwEt9ywvjfmN.H59b7K7C0Udwt8f5ZYBiE-1758260217-1.2.1.1-f7HbK01ZXjGJwgYn5xbhhGEo9fLznT94icum5PBDydF3bYcrYrHn0z4weCpeLStbWYHjyh_._9mhFNpXQhrGTgDnNklfJ6_ie0ozIdKFC4ze6LuL2vZfKjrzhxQBGm0kwyt1NcyiJ4FXlmsw25vMnOjol_40y8P2cUZKKfojkGEEaQ9.WtE04uFIK1i7wyF63T2spqAqPsRVK._mU9omtZ74EgxGBtQ9AgLrj3nG9MVgs3vbBDOPUg2OPw7bLcFE; currency=USD"
+					},
+					{
+						"key": "Upgrade-Insecure-Requests",
+						"value": "1"
+					},
+					{
+						"key": "Sec-Fetch-Dest",
+						"value": "document"
+					},
+					{
+						"key": "Sec-Fetch-Mode",
+						"value": "navigate"
+					},
+					{
+						"key": "Sec-Fetch-Site",
+						"value": "cross-site"
+					},
+					{
+						"key": "Priority",
+						"value": "u=0, i"
+					}
+				],
+				"url": {
+					"raw": "https://demo.opencart.com/index.php?route=product/search&language=en-gb&search=mobile&description=1",
+					"protocol": "https",
+					"host": [
+						"demo",
+						"opencart",
+						"com"
+					],
+					"path": [
+						"index.php"
+					],
+					"query": [
+						{
+							"key": "route",
+							"value": "product/search"
+						},
+						{
+							"key": "language",
+							"value": "en-gb"
+						},
+						{
+							"key": "search",
+							"value": "mobile"
+						},
+						{
+							"key": "description",
+							"value": "1"
+						}
+					]
+				},
+				"description": "Generated from cURL: curl.exe ^\"https://demo.opencart.com/index.php?route=product/search^&language=en-gb^&search=mobile^&description=1^\" ^\n  --compressed ^\n  -H ^\"User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:143.0) Gecko/20100101 Firefox/143.0^\" ^\n  -H ^\"Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8^\" ^\n  -H ^\"Accept-Language: en-US,en;q=0.5^\" ^\n  -H ^\"Accept-Encoding: gzip, deflate, br, zstd^\" ^\n  -H ^\"Sec-GPC: 1^\" ^\n  -H ^\"Connection: keep-alive^\" ^\n  -H ^\"Cookie: cf_clearance=QxLX9kvcApwEt9ywvjfmN.H59b7K7C0Udwt8f5ZYBiE-1758260217-1.2.1.1-f7HbK01ZXjGJwgYn5xbhhGEo9fLznT94icum5PBDydF3bYcrYrHn0z4weCpeLStbWYHjyh_._9mhFNpXQhrGTgDnNklfJ6_ie0ozIdKFC4ze6LuL2vZfKjrzhxQBGm0kwyt1NcyiJ4FXlmsw25vMnOjol_40y8P2cUZKKfojkGEEaQ9.WtE04uFIK1i7wyF63T2spqAqPsRVK._mU9omtZ74EgxGBtQ9AgLrj3nG9MVgs3vbBDOPUg2OPw7bLcFE; currency=USD^\" ^\n  -H ^\"Upgrade-Insecure-Requests: 1^\" ^\n  -H ^\"Sec-Fetch-Dest: document^\" ^\n  -H ^\"Sec-Fetch-Mode: navigate^\" ^\n  -H ^\"Sec-Fetch-Site: cross-site^\" ^\n  -H ^\"Priority: u=0, i^\""
+			},
+			"response": []
+		},
+		{
+			"name": "view cart",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"pm.test(\"Response time is less than 800ms\", function () {\r",
+							"    pm.expect(pm.response.responseTime).to.be.below(800);\r",
+							"});\r",
+							"pm.globals.get(\"opencart\");"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"packages": {},
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "User-Agent",
+						"value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:143.0) Gecko/20100101 Firefox/143.0"
+					},
+					{
+						"key": "Accept",
+						"value": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
+					},
+					{
+						"key": "Accept-Language",
+						"value": "en-US,en;q=0.5"
+					},
+					{
+						"key": "Accept-Encoding",
+						"value": "gzip, deflate, br, zstd"
+					},
+					{
+						"key": "Referer",
+						"value": "https://demo.opencart.com/en-gb/product/tablet/samsung-galaxy-tab-10-1"
+					},
+					{
+						"key": "Sec-GPC",
+						"value": "1"
+					},
+					{
+						"key": "Connection",
+						"value": "keep-alive"
+					},
+					{
+						"key": "Cookie",
+						"value": "cf_clearance=YSnPHZ75ySDI08GudDGyK2kg5at0K.i9Glh00O8G0.c-1758261393-1.2.1.1-GjYmFuURGOikYnagtP7Q_kUlTittK34LAg.XDAdteMPG4z_ktHaR3C2bxm9xh0OlFG0RNqiggV7nNj4ZeRmQ_PbU4gapDvbPkdcxvzJwk8bjALAATpGQpzRsXRizSdgsRadz2r5R9VyiJmsnAi90sT.eMLNPqb7QMJDxeokzUTPHGlCZsvuqP99xL9aqwWGk8vwzG6YYQ_q0eG3bAkE0iTrcfDou1.1tgAiFIHvMhTpfhy.AgyPwHN63VAwmDzdf; OCSESSID=ed2adab384c92f6c9f057ba381; currency=USD"
+					},
+					{
+						"key": "Upgrade-Insecure-Requests",
+						"value": "1"
+					},
+					{
+						"key": "Sec-Fetch-Dest",
+						"value": "document"
+					},
+					{
+						"key": "Sec-Fetch-Mode",
+						"value": "navigate"
+					},
+					{
+						"key": "Sec-Fetch-Site",
+						"value": "same-origin"
+					},
+					{
+						"key": "Sec-Fetch-User",
+						"value": "?1"
+					},
+					{
+						"key": "Priority",
+						"value": "u=0, i"
+					},
+					{
+						"key": "TE",
+						"value": "trailers"
+					}
+				],
+				"url": {
+					"raw": "{{url}}/en-gb?route=checkout/cart",
+					"host": [
+						"{{url}}"
+					],
+					"path": [
+						"en-gb"
+					],
+					"query": [
+						{
+							"key": "route",
+							"value": "checkout/cart"
+						}
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
